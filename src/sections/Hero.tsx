@@ -7,7 +7,7 @@ import {
   Mouse,
 } from "lucide-react"
 import { motion, useReducedMotion } from "framer-motion"
-import { portfolioConfig } from "../config/portfolio.config"
+import { assetPath, portfolioConfig } from "../config/portfolio.config"
 
 export function Hero() {
   const { profile, social } = portfolioConfig
@@ -70,7 +70,7 @@ export function Hero() {
           >
             <div className="home-portrait">
               <img
-                src={profile.avatar}
+                src={assetPath(profile.avatar)}
                 alt={`${profile.name} portrait`}
                 className="home-portrait-img"
               />

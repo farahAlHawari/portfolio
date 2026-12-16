@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight, ExternalLink, Github } from "lucide-react"
 import { AnimatePresence, motion } from "framer-motion"
 import { useState } from "react"
-import { portfolioConfig } from "../config/portfolio.config"
+import { assetPath, portfolioConfig } from "../config/portfolio.config"
 
 export function Projects() {
   const [index, setIndex] = useState(0)
@@ -56,7 +56,7 @@ export function Projects() {
               }}
             >
               <motion.img
-                src={p.image}
+                src={assetPath(p.image)}
                 alt={p.title}
                 className="portfolio-img"
                 initial={{ opacity: 0, scale: 0.97 }}

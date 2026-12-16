@@ -1,6 +1,6 @@
 import { Download } from "lucide-react"
 import { Reveal } from "../components/Reveal"
-import { portfolioConfig } from "../config/portfolio.config"
+import { assetPath, portfolioConfig } from "../config/portfolio.config"
 
 export function About() {
   const { profile } = portfolioConfig
@@ -38,7 +38,7 @@ export function About() {
           <div className="about-buttons">
             <a
               className="button button-flex"
-              href={profile.cv.path}
+              href={assetPath(profile.cv.path)}
               download={profile.cv.filename}
             >
               Download CV

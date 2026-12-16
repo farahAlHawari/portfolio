@@ -14,6 +14,10 @@ export type JourneyItem = {
   description?: string
 }
 
+export function assetPath(path: string) {
+  return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`
+}
+
 export const portfolioConfig = {
   profile: {
     name: "Farah Al Hawari",
@@ -26,10 +30,10 @@ export const portfolioConfig = {
     location: "Damascus, Syria",
     email: "farahalhawari000@gmail.com",
     phone: "+963 959 296 517",
-    avatar: "/images/farah.jpg",
-    aboutAvatar: "/images/farah.jpg",
+    avatar: "images/farah.jpg",
+    aboutAvatar: "images/farah.jpg",
     cv: {
-      path: "/documents/Farah-Al-Hawari-CV.docx",
+      path: "documents/Farah-Al-Hawari-CV.docx",
       filename: "Farah-Al-Hawari-CV.docx"
     },
     stats: [
@@ -173,27 +177,27 @@ export const portfolioConfig = {
     {
       title: "Mouna – E-commerce Platform",
       description: "A team-built, Arabic e-commerce platform connecting customers with grandmothers offering traditional homemade food and products. It includes a customer storefront and a separate administration dashboard for catalog, orders, subscriptions, and delivery operations.",
-      image: "/images/projects/mouna.jpg",
+      image: "images/projects/mouna.jpg",
       technologies: ["React", "TypeScript", "Tailwind CSS", "shadcn/ui", "REST APIs", "Zustand", "React Router", "Zod"],
       github: "https://github.com/farahAlHawari/mouneh"
     },
     {
       title: "Kanbot – AI Project Management",
       description: "An individual AI-powered sprint and task management application with a product backlog, Kanban boards, sprint planning, drag-and-drop workflows, and an AI assistant for generating tasks and summaries.",
-      image: "/images/projects/kanbot-board.png",
+      image: "images/projects/kanbot-board.png",
       technologies: ["React", "TypeScript", "MUI", "React Router", "Zustand", "TanStack Query", "Zod"],
       github: "https://github.com/farahAlHawari/kanbot"
     },
     {
       title: "Senni – Dental Clinic App",
       description: "An academic team mobile application for dental clinics that supports booking, check-in, treatment plans, medical archives, billing, notifications, and Arabic/English localization.",
-      image: "/images/projects/senni.jpg",
+      image: "images/projects/senni.jpg",
       technologies: ["Flutter", "Dart", "BLoC", "Clean Architecture", "Dio", "Firebase Cloud Messaging", "REST APIs"]
     },
     {
       title: "Kun Awnan – Charity App",
       description: "An academic team charity management application that connects donors, volunteers, and beneficiaries, with campaigns, sponsorship programs, donations, assistance requests, and volunteer management.",
-      image: "/images/projects/kun-awnan.jpg",
+      image: "images/projects/kun-awnan.jpg",
       technologies: ["Flutter", "Dart", "BLoC", "Dio", "Firebase", "Easy Localization"]
     }
   ] as Project[],
