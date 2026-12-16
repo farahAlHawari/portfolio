@@ -1,4 +1,4 @@
-# Aisha Portfolio
+# Farah Al Hawari Portfolio
 
 A modern, responsive personal portfolio built to showcase my projects, skills, experience, and services through a clean interface with smooth interactions.
 
@@ -37,6 +37,6 @@ npm run dev
 
 ## 👩‍💻 Author
 
-**Aisha**
+**Farah Al Hawari**
 
 Frontend Developer 

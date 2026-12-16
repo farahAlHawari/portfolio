@@ -11,14 +11,6 @@ export function About() {
       <span className="section-subtitle">My introduction</span>
 
       <div className="about-container container grid">
-        <Reveal className="about-img-wrap">
-          <img
-            src={profile.aboutAvatar}
-            alt={`${profile.name} profile`}
-            className="about-img"
-          />
-        </Reveal>
-
         <Reveal delay={0.08} className="about-data">
           <p className="about-description">
             {profile.bio}

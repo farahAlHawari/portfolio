@@ -58,7 +58,7 @@ export function Projects() {
               <motion.img
                 src={p.image}
                 alt={p.title}
-                className={p.title === "Sakan Go Mobile App" ? "portfolio-img portfolio-img-mobile" : "portfolio-img"}
+                className="portfolio-img"
                 initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.42 }}

@@ -20,13 +20,15 @@ export function Footer() {
           </ul>
 
           <div className="footer-socials">
-            <a href={social.linkedin} target="_blank" rel="noreferrer"><Linkedin size={20} /></a>
+            {social.linkedin && (
+              <a href={social.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={20} /></a>
+            )}
             <a href={social.github} target="_blank" rel="noreferrer"><Github size={20} /></a>
             <a href={social.email}><Mail size={20} /></a>
           </div>
         </div>
 
-        <p className="footer-copy">© {new Date().getFullYear()} Aisha. All rights reserved.</p>
+        <p className="footer-copy">© {new Date().getFullYear()} Farah Al Hawari. All rights reserved.</p>
       </div>
     </footer>
   )

@@ -2,16 +2,16 @@
 
 :root {
   --header-height: 3rem;
-  --hue-color: 250;
-  --first-color: hsl(var(--hue-color), 69%, 61%);
-  --first-color-second: hsl(var(--hue-color), 69%, 61%);
-  --first-color-alt: hsl(var(--hue-color), 57%, 53%);
-  --first-color-lighter: hsl(var(--hue-color), 92%, 85%);
-  --title-color: hsl(var(--hue-color), 8%, 15%);
-  --text-color: hsl(var(--hue-color), 8%, 45%);
-  --text-color-light: hsl(var(--hue-color), 8%, 65%);
-  --input-color: hsl(var(--hue-color), 70%, 96%);
-  --body-color: hsl(var(--hue-color), 60%, 99%);
+  --hue-color: 345;
+  --first-color: hsl(var(--hue-color), 34%, 62%);
+  --first-color-second: hsl(var(--hue-color), 34%, 62%);
+  --first-color-alt: hsl(var(--hue-color), 30%, 48%);
+  --first-color-lighter: hsl(var(--hue-color), 48%, 90%);
+  --title-color: hsl(220, 24%, 18%);
+  --text-color: hsl(220, 12%, 38%);
+  --text-color-light: hsl(220, 8%, 58%);
+  --input-color: hsl(var(--hue-color), 48%, 96%);
+  --body-color: hsl(var(--hue-color), 55%, 98%);
   --container-color: #fff;
   --scroll-bar-color: hsl(var(--hue-color), 12%, 90%);
   --scroll-thumb-color: hsl(var(--hue-color), 12%, 80%);
@@ -284,24 +284,27 @@ button {
 }
 
 .home-img {
-  width: 200px;
+  width: 210px;
   justify-self: center;
   opacity: 1;
   filter: none;
 }
 
-.home-blob {
+.home-portrait {
   width: 100%;
-  overflow: visible;
-  opacity: 1;
-  filter: none;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 0;
+  border-radius: 1.25rem;
+  background: transparent;
+  box-shadow: 0 14px 36px rgba(84, 57, 65, .10);
 }
 
-.home-blob-background {
-  fill: var(--first-color);
-}
-
-.home-blob-img {
+.home-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
   opacity: 1;
   filter: none;
 }
@@ -379,6 +382,12 @@ button {
 
 .about-container {
   align-items: center;
+  grid-template-columns: 1fr;
+}
+
+.about-data {
+  max-width: 760px;
+  justify-self: center;
 }
 
 .about-img-wrap {
@@ -935,6 +944,15 @@ button {
 }
 
 @media screen and (min-width: 568px) {
+  .home.section {
+    padding-top: 7rem;
+  }
+
+  .home-container {
+    min-height: calc(100svh - 9rem);
+    align-content: start;
+  }
+
   .home-content {
     grid-template-columns: max-content 1fr 1fr;
   }
@@ -948,12 +966,15 @@ button {
     justify-self: center;
   }
 
-  .about-container,
   .skills-container,
   .portfolio-content,
   .contact-container,
   .footer-container {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-container {
+    grid-template-columns: 1fr;
   }
 
   .about-blob {
@@ -1039,8 +1060,8 @@ button {
     column-gap: 2rem;
   }
 
-  .home-blob {
-    width: 270px;
+  .home-img {
+    width: 260px;
   }
 
   .home-scroll {
@@ -1179,8 +1200,8 @@ button {
     transform: translateX(-3rem);
   }
 
-  .home-blob {
-    width: 320px;
+  .home-img {
+    width: 280px;
   }
 
   .home-scroll {
@@ -1251,7 +1272,7 @@ button {
   }
 
   .home-img {
-    width: 180px;
+    width: 210px;
   }
 
   .skills-title {
@@ -2319,8 +2340,8 @@ section,
 
 /* === Hero visual scale refinement === */
 @media screen and (min-width: 992px) {
-  .home-blob {
-    width: 395px;
+  .home-img {
+    width: 280px;
   }
 
   .home-content {
@@ -2329,8 +2350,19 @@ section,
 }
 
 @media screen and (min-width: 1200px) {
-  .home-blob {
-    width: 430px;
+  .home-img {
+    width: 300px;
+  }
+}
+
+@media screen and (min-width: 568px) {
+  .home.section {
+    padding-top: 7.5rem;
+  }
+
+  .home-container {
+    min-height: calc(100svh - 9.5rem);
+    align-content: start;
   }
 }
 

@@ -9,9 +9,6 @@ import {
 import { motion, useReducedMotion } from "framer-motion"
 import { portfolioConfig } from "../config/portfolio.config"
 
-const blobPath =
-  "M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 165.547 130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 129.362C2.45775 97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 -0.149132 97.9666 0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z"
-
 export function Hero() {
   const { profile, social } = portfolioConfig
   const reduceMotion = useReducedMotion()
@@ -21,15 +18,17 @@ export function Hero() {
       <div className="home-container container grid">
         <div className="home-content grid">
           <div className="home-social">
-            <a
-              className="home-social-icon"
-              href={social.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={21} />
-            </a>
+            {social.linkedin && (
+              <a
+                className="home-social-icon"
+                href={social.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+              >
+                <Linkedin size={21} />
+              </a>
+            )}
 
             <a
               className="home-social-icon"
@@ -69,35 +68,13 @@ export function Hero() {
               ease: [0.22, 1, 0.36, 1],
             }}
           >
-            <svg
-              className="home-blob"
-              viewBox="0 0 200 187"
-              xmlns="http://www.w3.org/2000/svg"
-              role="img"
-              aria-label={`${profile.firstName} profile`}
-            >
-              <defs>
-                <clipPath id="home-blob-clip">
-                  <path d={blobPath} />
-                </clipPath>
-              </defs>
-
-              <path
-                className="home-blob-background"
-                d={blobPath}
+            <div className="home-portrait">
+              <img
+                src={profile.avatar}
+                alt={`${profile.name} portrait`}
+                className="home-portrait-img"
               />
-
-              <image
-                className="home-blob-img"
-                x="-6"
-                y="-5"
-                width="212"
-                height="198"
-                href={profile.avatar}
-                preserveAspectRatio="xMidYMid slice"
-                clipPath="url(#home-blob-clip)"
-              />
-            </svg>
+            </div>
           </motion.div>
 
           <motion.div
